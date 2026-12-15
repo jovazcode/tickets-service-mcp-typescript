@@ -1,3 +1,5 @@
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +29,21 @@ describe('stdio entry point', () => {
     );
     expect(client.getServerVersion()?.name).toBe(SERVER_NAME);
   });
+
+  it.each(['SIGTERM', 'SIGINT'] as const)(
+    'closes cleanly and exits with code 0 on %s',
+    async (signal) => {
+      // stdin stays open, so only the signal handler can end the process.
+      const child = spawn(process.execPath, [entry], { stdio: ['pipe', 'ignore', 'pipe'] });
+      const [chunk] = (await once(child.stderr, 'data')) as [Buffer];
+      expect(chunk.toString()).toContain('running on stdio');
+      const started = Date.now();
+      child.kill(signal);
+      const [code, killedBy] = (await once(child, 'exit')) as [number | null, string | null];
+      expect({ code, killedBy }).toEqual({ code: 0, killedBy: null });
+      expect(Date.now() - started).toBeLessThan(2000);
+    },
+  );
 
   it.each(['auto', 'legacy'] as const)(
     'asks the user to confirm a deletion through elicitation (%s negotiation)',
