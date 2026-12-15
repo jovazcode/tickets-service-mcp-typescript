@@ -1,7 +1,10 @@
 name: semantic_pull_request
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target by
+# default in public repositories since 2026-12-02 (runs end in startup_failure).
+# The action only reads the PR title, so the read-only token is enough.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened]
     branches:
       - main
