@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: streetsidesoftware/cspell-action@v9
+      - uses: streetsidesoftware/cspell-action@v10
         with:
           config: .github/cspell.json
           files: "**/*.md"
