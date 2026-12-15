@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://modelcontextprotocol.io/mcp"
     },
-    "mesa-incidencias-ts": {
+    "tickets-service-mcp": {
       "type": "stdio",
       "command": "node",
       "args": ["./dist/index.js"],
