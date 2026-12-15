@@ -85,10 +85,12 @@ Sin `problema`, el modelo empieza preguntándolo. En modo solo lectura, el promp
 
 ### Claude Code
 
-El proyecto incluye un `.mcp.json` con el servidor `mesa-incidencias-ts`, que Claude Code detecta al abrir la carpeta. Para registrarlo a mano:
+El servidor se registra con el nombre `tickets-service-mcp`. El sufijo `-typescript` solo aparece en la carpeta, el paquete y el repositorio, porque indica la tecnología con la que está hecho, y no hace falta para usarlo.
+
+El proyecto incluye un `.mcp.json` con el servidor `tickets-service-mcp`, que Claude Code detecta al abrir la carpeta. Para registrarlo a mano:
 
 ```sh
-claude mcp add tickets-service-mcp-typescript -- node /ruta/absoluta/tickets-service-mcp-typescript/dist/index.js
+claude mcp add tickets-service-mcp -- node /ruta/absoluta/tickets-service-mcp-typescript/dist/index.js
 ```
 
 ### Otros clientes (configuración JSON)
@@ -96,7 +98,7 @@ claude mcp add tickets-service-mcp-typescript -- node /ruta/absoluta/tickets-ser
 ```json
 {
   "mcpServers": {
-    "tickets-service-mcp-typescript": {
+    "tickets-service-mcp": {
       "command": "node",
       "args": ["/ruta/absoluta/tickets-service-mcp-typescript/dist/index.js"]
     }

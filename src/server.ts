@@ -12,13 +12,19 @@ import type { IncidentRepository } from './store/incident-repository.js';
 interface PackageInfo {
   name: string;
   version: string;
+  bin: Record<string, string>;
 }
 
 // package.json sits one level above both src/ (tsx, tests) and dist/ (build).
 const pkg = createRequire(import.meta.url)('../package.json') as PackageInfo;
 
-/** Name the server reports to clients in `serverInfo`. */
-export const SERVER_NAME = pkg.name;
+/**
+ * Name the server reports to clients in `serverInfo`: the client-facing name,
+ * which is the `bin` key in package.json (`tickets-service-mcp`). The package
+ * name (`tickets-service-mcp-typescript`) also names the implementation
+ * technology and is only used internally (folder, package, repository).
+ */
+export const SERVER_NAME = String(Object.keys(pkg.bin)[0]);
 
 /** Version the server reports to clients in `serverInfo`, taken from package.json. */
 export const SERVER_VERSION = pkg.version;

@@ -19,7 +19,7 @@ describe('createServer', () => {
   });
 
   it('reports its name and version from package.json', () => {
-    expect(SERVER_NAME).toBe('tickets-service-mcp-typescript');
+    expect(SERVER_NAME).toBe('tickets-service-mcp');
     expect(harness.client.getServerVersion()).toMatchObject({
       name: SERVER_NAME,
       version: SERVER_VERSION,
